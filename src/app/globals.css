@@ -1,0 +1,382 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f, #06ffa5, #4ecdc4);
+  animation: float 6s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+.orb-1 { width: 200px; height: 200px; top: 20%; left: 10%; animation-delay: 0s; }
+.orb-2 { width: 300px; height: 300px; top: 60%; right: 10%; animation-delay: 2s; }
+.orb-3 { width: 150px; height: 150px; bottom: 20%; left: 60%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00f5ff 0%, #ff0080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, #00f5ff 0%, #ff0080 100%);
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.nav-cta:hover::before {
+  left: 100%;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 120px 0 80px;
+}
+
+.hero-content {
+  max-width: 900px;
+  z-index: 2;
+  position: relative;
+}
+
+.hero-subtitle {
+  color: #ff6b35;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: slideInUp 0.8s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd23f 25%, #06ffa5 50%, #4ecdc4 75%, #ff6b35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: slideInUp 0.8s ease 0.4s forwards;
+}
+
+.hero-description {
+  font-size: 22px;
+  color: #a0a0a0;
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  animation: slideInUp 0.8s ease 0.6s forwards;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: slideInUp 0.8s ease 0.8s forwards;
+}
+
+.hero-cta {
+  padding: 18px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta.primary {
+  background: linear-gradient(135deg, #00f5ff 0%, #ff0080 100%);
+  color: white;
+}
+
+.hero-cta.secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px);
+}
+
+.hero-cta.primary:hover {
+  box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+}
+
+.hero-cta.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Features Section */
+.features {
+  padding: 120px 0;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.features-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  max-width: 350px;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 107, 53, 0.3);
+  box-shadow: 0 20px 60px rgba(255, 107, 53, 0.1);
+}
+
+.feature-number {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35 0%, #ffd23f 50%, #06ffa5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.feature-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: white;
+}
+
+.feature-card p {
+  color: #a0a0a0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.vision {
+  padding: 120px 0;
+  background: radial-gradient(circle at center, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+  text-align: center;
+}
+
+/* Buttons + Input column */
+#start > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space between button and input */
+  width: 100%;
+  max-width: 280px;
+  align-items: stretch;
+}
+
+#start > div:last-child button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  background: linear-gradient(to right, #ec4899, #8b5cf6);
+  color: white;
+  transition: opacity 0.2s ease;
+}
+
+#start > div:last-child button:hover {
+  opacity: 0.9;
+}
+
+#start > div:last-child input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#start > div:last-child input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4);
+}
+
+#start > div {
+  display: flex;
+  flex-direction: column; 
+  gap: 2rem;
+  align-items: center;
+}
+
+/* On wider screens, switch to side-by-side */
+@media (min-width: 640px) {
+  #start > div {
+    flex-direction: row;
+    align-items: flex-start; /* align top edges instead of center */
+    justify-content: center;
+  }
+}
+
+/* Controls column (buttons + input) */
+#start > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 280px;
+  align-items: stretch;
+}
+
+/* On wider screens, put webcam on left and buttons on right */
+@media (min-width: 640px) {
+  #start {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* keeps them centered as a group */
+    gap: 2rem;
+  }
+
+  #start > div:first-child {
+    /* Webcam container */
+    order: 1;
+  }
+
+  #start > div:last-child {
+    /* Buttons container */
+    order: 2;
+  }
+}
+
+#start .popup-description {
+  padding: 1rem 2rem;        /* More padding */
+  font-size: 1.75rem;        /* Bigger text */
+  max-width: 400px;          /* Optional: limit width */
+  line-height: 1.5;          /* Better readability */
+  text-align: center;        /* Center text inside */
+}
